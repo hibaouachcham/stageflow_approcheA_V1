@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion · StageFlow Lite</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="login">
+    <h1>StageFlow <span>Lite</span></h1>
+    <p>La plateforme de suivi des stages</p>
+
+    <div class="notice" th:if="${param.error}">
+        Identifiant ou mot de passe incorrect.
+    </div>
+    <div class="notice" th:if="${param.logout}">
+        Vous êtes déconnecté.
+    </div>
+
+    <form method="post" th:action="@{/login}">
+        <!-- Jeton CSRF obligatoire pour Spring Security -->
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <label for="username">Identifiant</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button>Se connecter</button>
+    </form>
+
+    <small>Comptes fictifs de démonstration : voir le README.</small>
+</main>
+</body>
+</html>
